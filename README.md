@@ -1,7 +1,3 @@
-![CI](https://github.com/VivekGosavi13/finwise-ai/actions/workflows/ci.yml/badge.svg)
-
-**[Download for Windows](https://github.com/VivekGosavi13/finwise-ai/releases/latest)**: extract the zip and run `FinWise AI.exe`.
-
 # FinWise AI — AI-powered personal finance platform
 
 A full-stack SaaS-style application for tracking income and expenses, budgeting, saving toward goals, and getting
