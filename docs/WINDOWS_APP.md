@@ -11,7 +11,7 @@ FinWise AI.exe (Electron window)
 ```
 Everything is local: nothing leaves the PC unless you enable an AI provider. The server only listens on `127.0.0.1`.
 
-## Build the installer (on Windows)
+## Build the app(on Windows)
 **Prerequisites:** Python **3.12 or 3.13** (recommended for PyInstaller wheel support), Node.js 18+, and either Windows *Developer Mode* ON or an
 Administrator PowerShell (electron-builder creates symlinks while unpacking its tools).
 
@@ -19,8 +19,11 @@ Administrator PowerShell (electron-builder creates symlinks while unpacking its 
 cd finwise-ai\desktop
 .\build-windows.ps1
 ```
-Result: `desktop\release\FinWise-AI-Setup-1.0.0.exe` (an NSIS installer with desktop + Start-menu shortcuts and a choice of install folder).
+Result: `desktop\release\win-unpacked\` is the runnable app folder (`FinWise AI.exe` plus its `resources`, `locales` and DLL files).
+To share it, zip the whole `win-unpacked` folder. Users extract it fully and run `FinWise AI.exe`; it must stay next to its `resources` folder.
 The build takes a few minutes the first time. It runs: `npm run build` (React) → `collectstatic` → PyInstaller (`build_backend.py`) → electron-builder.
+
+> **Note:** the NSIS installer step (`FinWise-AI-Setup-1.0.0.exe`) can fail with `Access is denied` when antivirus or Windows locks electron-builder's download cache. If that happens, the `win-unpacked` folder is still complete and is what the releases ship. You can also run `npx electron-builder --win zip --config.win.signAndEditExecutable=false` to produce a zip directly.
 
 **Without packaging (developer mode):** `cd frontend && npm install && npm run build`, then `cd ..\desktop && npm install && npm start`
 (the shell runs `backend\desktop_server.py` with your system Python; set `FINWISE_PYTHON` to choose the interpreter, and install `backend\requirements-desktop.txt` first).
@@ -46,7 +49,7 @@ The build takes a few minutes the first time. It runs: `npm run build` (React) �
 Verified on Linux in the development sandbox: the PyInstaller bundle starts from a clean environment, migrates a new database, serves the SPA + API
 (registration, transactions, dashboard, assistant, PDF export, CSV import), keeps data and the generated secret key across restarts; and the real
 Electron shell (`main.js`) launched the bundle under a virtual display and rendered the app (screenshots in `docs/screenshots` were captured this way).
-**Not verified:** a Windows build and the NSIS installer itself (no Windows machine was available). The scripts use only cross-platform
+**Verified on Windows 10: the build produces a working win-unpacked app. The NSIS installer step can fail with 'Access is denied' when antivirus locks electron-builder's cache, so the zip of win-unpacked is the supported distribution.
 PyInstaller/electron-builder features, but expect to fix small environment-specific issues on your first Windows build.
 
 ## Screenshots tool
