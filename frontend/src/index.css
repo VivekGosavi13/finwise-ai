@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 20 24 31; --surface: 29 35 45; --surface2: 38 46 59; --line: 52 62 78;
+  --accent: 255 182 39; --accent-fg: 20 24 31; --ok: 34 197 94; --bad: 239 68 68; --warn: 245 158 11;
+  --ink: 248 250 252; --mute: 148 163 184;
+}
+:root.light {
+  --bg: 244 246 250; --surface: 255 255 255; --surface2: 241 244 249; --line: 218 224 234;
+  --accent: 217 140 0; --accent-fg: 255 255 255; --ok: 22 163 74; --bad: 220 38 38; --warn: 217 119 6;
+  --ink: 20 24 31; --mute: 100 116 139;
+}
+html, body, #root { min-height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+.card { @apply rounded-xl border border-line bg-surface; }
+.input { @apply w-full rounded-lg border border-line bg-surface2 px-3 py-2 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-accent/60; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70; }
+.btn-primary { @apply btn bg-accent text-accent-fg hover:brightness-110; }
+.btn-ghost { @apply btn border border-line bg-surface2 text-ink hover:border-accent/60; }
+.btn-danger { @apply btn bg-bad/15 text-bad hover:bg-bad/25; }
+.label { @apply mb-1 block text-xs font-medium text-mute; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite3
+backend/media/
+backend/staticfiles/
+# node
+node_modules/
+frontend/dist/
+# os/editor
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.env
+!.env.example
+*.sqlite3
+*.key
+staticfiles/
+dist/
+release/
+backend-dist/
+*.zip

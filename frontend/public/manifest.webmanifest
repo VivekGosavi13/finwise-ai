@@ -1,0 +1,22 @@
+{
+  "name": "FinWise AI",
+  "short_name": "FinWise",
+  "description": "AI-powered personal finance management",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14181F",
+  "theme_color": "#14181F",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Add transaction", "url": "/transactions?new=1" },
+    { "name": "AI assistant", "url": "/assistant" }
+  ]
+}
