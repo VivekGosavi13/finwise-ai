@@ -10,6 +10,10 @@ A full-stack SaaS-style application for tracking income and expenses, budgeting,
 > Every figure on screen is calculated by the backend from your own records. The AI layer never invents numbers: it can only
 > rephrase facts the backend computed, and any answer containing a figure that is not in those facts is discarded.
 
+[![CI](https://github.com/VivekGosavi13/finwise-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/VivekGosavi13/finwise-ai/actions)
+
+**[Download for Windows](https://github.com/VivekGosavi13/finwise-ai/releases/latest)** - extract the zip, then run `FinWise AI.exe`.
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 | Budgets | AI assistant |
@@ -52,7 +56,7 @@ All frontend assets are bundled locally (no CDN, system font stack) and the Swag
 ```
 finwise-ai/
 ├── backend/            Django project (config/ + apps/{core,users,finance,budgets,savings,analytics,ai_assistant,notifications})
-│   ├── tests/          72 backend tests
+│   ├── tests/          74 backend tests
 │   └── .env.example
 ├── frontend/           React app (src/{components,pages,layouts,hooks,services,context,utils,charts,test})
 │   └── .env.example
@@ -122,14 +126,14 @@ Interactive: **http://127.0.0.1:8000/api/docs/** (Swagger) · `/api/redoc/` · r
 PBKDF2 password hashing (Django default) · JWT with rotation + blacklist · every query scoped to `request.user` and every foreign key validated against the owner · DB `CHECK`/`UNIQUE` constraints · decimal money · upload validation by extension, size **and magic bytes**, random file names, files served only via authenticated endpoints · CSV formula-injection neutralised on export · rate limits on auth, AI, import/export · no user enumeration on password reset · secrets only from environment · uniform error envelope without stack traces · production hardening (HTTPS redirect, HSTS, secure cookies) when `DJANGO_DEBUG=False`.
 
 ## Windows app & installable web app
-- **Windows desktop app** (Electron + bundled backend, local SQLite, no setup for end users): see [docs/WINDOWS_APP.md](docs/WINDOWS_APP.md) — build with `desktop\build-windows.ps1`.
+- **Windows desktop app** (Electron + bundled backend, local SQLite, no setup for end users) - [download the latest release](https://github.com/VivekGosavi13/finwise-ai/releases/latest): see [docs/WINDOWS_APP.md](docs/WINDOWS_APP.md) — build with `desktop\build-windows.ps1`.
 - **Hosted PWA** (installable from the browser on desktop and mobile): see *Installable web app* in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). A root `Dockerfile` offers a single-container, same-origin deployment.
 
 ## Deployment
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) (Vercel/Netlify + Render + Neon, with **verified free-tier caveats**).
 
 ## Known limitations / future improvements
-- The Windows installer is unsigned (SmartScreen warning) and was not built on a real Windows machine during development.
+- The Windows app is distributed as an unsigned zip (SmartScreen warning: More info > Run anyway).
 - Single display currency per user (no FX conversion); amounts are not converted when you change currency.
 - Receipt/avatar files use local disk storage; on hosts with ephemeral disks (e.g. Render free) use S3-compatible storage (`django-storages`) or a persistent disk.
 - OCR receipt scanning, bank-feed sync, loan/EMI tracker and shared (family) accounts are not implemented.
